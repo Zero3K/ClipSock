@@ -3,21 +3,29 @@ on:
   push:
     tags:
       - v*.*.*
+permissions:
+  contents: read
 jobs:
-  call-cmake:
+  build:
     strategy:
       matrix:
-        preset:
-          - Release-MSVC-x64
-          - Release-MSVC-x86
-    uses: ./.github/workflows/cmake.yml
-    with:
-      preset: ${{ matrix.preset }}
-      fetch-tags: true
-      upload-artifact: true
+        platform:
+          - x64
+          - Win32
+    runs-on: windows-2019
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build solution
+        run: msbuild.exe ClipSock.sln /m /p:Configuration=Release /p:Platform=${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClipSock-${{ matrix.platform }}
+          path: build/${{ matrix.platform }}/Release/ClipSock.exe
   release:
-    needs: call-cmake
+    needs: build
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -27,4 +35,4 @@ jobs:
         with:
           body: ${{ steps.extract-release-notes.outputs.release_notes }}
           draft: true
-          files: artifact/*
+          files: artifact/**/*.exe

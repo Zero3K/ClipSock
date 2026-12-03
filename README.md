@@ -27,15 +27,15 @@ winget install ClipSock.ClipSock
 > not be found will occur. This step is not required when using the Windows
 > Package Manager as it will install this package automatically.
 
-CMake workflow presets are available to build installer packages from source
-using Visual Studio 2019. Install the prerequisites documented in
-[Making Changes][9], then issue:
+The Visual Studio 2019 solution can be used to build the application from
+source. Install the prerequisites documented in [Making Changes][9], then
+issue:
 ```
-cmake --workflow --preset Release-MSVC-x64 ; or Release-MSVC-x86
+msbuild ClipSock.sln /p:Configuration=Release /p:Platform=x64
 ```
 
 > [!NOTE]
-> Once built, installer packages can be found in the build directory.
+> Once built, the executable can be found in `build\x64\Release`.
 
 ## Configuration
 

@@ -7,8 +7,9 @@ not have time to contribute!
 
 > [!IMPORTANT]
 > This guide assumes you have a working Windows installation with the latest
-> [Windows SDK][2] installed. [CMake 3.26][3] (or newer) is required to build
-> the project using either [Visual Studio 2019][4] or [Clang 16][5].
+> [Windows SDK][2] installed. Visual Studio 2019 is required to build the
+> project. The solution uses vcpkg manifest mode to restore the GSL and
+> GoogleTest dependencies automatically.
 
 To get started, [fork][6] this repository on GitHub and clone a working copy for
 development:
@@ -18,15 +19,16 @@ git clone git@github.com:YOUR-USERNAME/ClipSock.git
 
 To build the Debug configuration using Visual Studio, issue:
 ```
-cmake -B build && cmake --build build
+msbuild ClipSock.sln /p:Configuration=Debug /p:Platform=x64
 ```
 
 > [!NOTE]
-> Once built, the ClipSock executable can be found in the build directory.
+> Once built, the ClipSock executable can be found in
+> `build\x64\Debug\ClipSock.exe`.
 
 To run tests, issue:
 ```
-ctest --test-dir build
+vstest.console.exe build\x64\Debug\ClipSock-tests.exe
 ```
 
 Finally, commit changes and create a [pull request][7] against the default
@@ -84,9 +86,8 @@ licensed under its Simplified BSD License.
 
 [1]: https://github.com/sstallion/ClipSock/issues
 [2]: https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
-[3]: https://cmake.org/
+[3]: https://visualstudio.microsoft.com/
 [4]: https://visualstudio.microsoft.com/
-[5]: https://clang.llvm.org/
 [6]: https://docs.github.com/en/github/getting-started-with-github/fork-a-repo
 [7]: https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request
 [8]: https://docs.github.com/en/actions

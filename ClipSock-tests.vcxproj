@@ -20,7 +20,7 @@
     <ClCompile Include="src\eventlog.cpp" /><ClCompile Include="src\notify.cpp" /><ClCompile Include="src\server.cpp" /><ClCompile Include="src\settings.cpp" />
     <ClCompile Include="tests\test_buffer.cpp" /><ClCompile Include="tests\test_server.cpp" /><ClCompile Include="tests\test_main.cpp" />
     <ClInclude Include="tests\test_support.h" /><ClInclude Include="tests\mock_global.h" /><ClInclude Include="tests\mock_windows.h" /><ClInclude Include="tests\mock_winsock.h" /><ClInclude Include="tests\mock_export.h" />
-    <CustomBuild Include="resources\messages.mc"><FileType>Document</FileType><Command>mc.exe -h "$(IntDir)" -r "$(IntDir)" "%(FullPath)"</Command><Outputs>$(IntDir)messages.h;$(IntDir)messages.rc</Outputs></CustomBuild>
+    <CustomBuild Include="resources\messages.mc"><FileType>Document</FileType><Command>mc.exe -h "$(IntDir)." -r "$(IntDir)." "%(FullPath)"</Command><Outputs>$(IntDir)messages.h;$(IntDir)messages.rc</Outputs></CustomBuild>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

@@ -40,7 +40,7 @@
     <ResourceCompile Include="$(IntDir)messages.rc" />
     <CustomBuild Include="resources\messages.mc">
       <FileType>Document</FileType>
-      <Command>mc.exe -h "$(IntDir)" -r "$(IntDir)" "%(FullPath)"</Command>
+      <Command>mc.exe -h "$(IntDir)." -r "$(IntDir)." "%(FullPath)"</Command>
       <Outputs>$(IntDir)messages.h;$(IntDir)messages.rc</Outputs>
     </CustomBuild>
     <None Include="resources\ClipSock.exe.manifest" />

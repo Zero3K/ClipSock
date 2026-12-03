@@ -8,8 +8,10 @@ not have time to contribute!
 > [!IMPORTANT]
 > This guide assumes you have a working Windows installation with the latest
 > [Windows SDK][2] installed. Visual Studio 2019 is required to build the
-> project. The solution uses vcpkg manifest mode to restore the GSL and
-> GoogleTest dependencies automatically.
+> project. Install [vcpkg](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started)
+> and run `vcpkg integrate install` to enable MSBuild integration. The solution
+> uses vcpkg manifest mode to restore the GSL and GoogleTest dependencies
+> automatically.
 
 To get started, [fork][6] this repository on GitHub and clone a working copy for
 development:
